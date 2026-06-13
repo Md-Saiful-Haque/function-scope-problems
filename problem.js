@@ -67,3 +67,18 @@ c.increment();
 c.increment();
 
 console.log(c.getCount());
+
+
+// Problem 4: Curry a Function
+
+function curry(fn) {
+    return function(a) {
+        return function(b) {
+            return fn(a,b);
+        }
+    }
+}
+
+const add = curry((a,b) => a+b);add(2)(3);
+
+console.log(add(2)(3));
