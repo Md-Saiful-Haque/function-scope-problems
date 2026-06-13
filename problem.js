@@ -11,3 +11,34 @@ function factorial (n) {
 }
 
 console.log(factorial(5));
+
+// Problem 2: Fibonacci Sequence 
+
+// iterative approaches
+
+function fibonacci (n) {
+    let a = 0;
+    let b = 1;
+
+    for (let i = 0; i < n; i++) {
+        let tempValue = a;
+        a = b;
+        b = tempValue + b;
+    }
+
+    return a;
+}
+
+console.log(fibonacci(3));
+
+// recursive approaches
+
+function fibonacci(n) {
+    if(n <= 1) {
+        return n
+    }
+
+    return fibonacci(n-1) + fibonacci(n-2)
+}
+
+console.log(fibonacci(6));
