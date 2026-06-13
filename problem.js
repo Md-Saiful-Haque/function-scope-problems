@@ -1,13 +1,13 @@
 // Day 5 — Functions & Scope
- 
+
 // Problem 1: Factorial (Recursive)
 
-function factorial (n) {
+function factorial(n) {
     if (n === 0) {
         return 1
     }
 
-    return n * factorial(n-1)
+    return n * factorial(n - 1)
 }
 
 console.log(factorial(5));
@@ -16,7 +16,7 @@ console.log(factorial(5));
 
 // iterative approaches
 
-function fibonacci (n) {
+function fibonacci(n) {
     let a = 0;
     let b = 1;
 
@@ -34,11 +34,36 @@ console.log(fibonacci(3));
 // recursive approaches
 
 function fibonacci(n) {
-    if(n <= 1) {
+    if (n <= 1) {
         return n
     }
 
-    return fibonacci(n-1) + fibonacci(n-2)
+    return fibonacci(n - 1) + fibonacci(n - 2)
 }
 
 console.log(fibonacci(6));
+
+
+// Problem 3: Create a Counter with Closure
+
+function createCounter() {
+    let count = 0;
+
+    return {
+        increment() {
+            count++
+        },
+        decrement() {
+            count--
+        },
+        getCount() {
+            return count;
+        }
+    };
+}
+
+const c = createCounter();
+c.increment();
+c.increment();
+
+console.log(c.getCount());
