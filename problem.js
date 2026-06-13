@@ -82,3 +82,30 @@ function curry(fn) {
 const add = curry((a,b) => a+b);add(2)(3);
 
 console.log(add(2)(3));
+
+
+// Problem 5: Memoize a Function
+
+function memorize(fn) {
+    const cache = {};
+
+    return function(n) {
+        if (cache[n] !== undefined) {
+            console.log("From Cache");
+            return cache[n]
+        }
+
+        console.log("Computed");
+
+        const result  = fn(n);
+
+        cache[n] = result;
+
+        return result;
+    }
+}
+
+const memoAdd = memorize(n => n + 10);
+
+console.log(memoAdd(5));
+console.log(memoAdd(5));
